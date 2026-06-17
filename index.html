@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nimbus — Status pages your customers actually want to look at</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0b14; --panel:#13131f; --card:#181826; --line:rgba(255,255,255,.09);
+    --ink:#f4f4fb; --muted:#a3a3b8; --brand:#7c5cff; --brand2:#22d3ee; --accent:#34d399;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:rgba(11,11,20,.7);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px}
+  .logo .mk{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--brand2));box-shadow:0 4px 14px rgba(124,92,255,.5)}
+  .nav-links{display:flex;align-items:center;gap:30px}
+  .nav-links a{color:var(--muted);font-size:15px;font-weight:500}
+  .nav-links a:hover{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;border-radius:11px;padding:11px 20px;cursor:pointer;border:1px solid transparent;transition:transform .12s,box-shadow .12s,background .2s}
+  .btn-primary{background:linear-gradient(135deg,var(--brand),#9d7bff);color:#fff;box-shadow:0 8px 24px rgba(124,92,255,.4)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(124,92,255,.55)}
+  .btn-ghost{background:rgba(255,255,255,.05);border-color:var(--line);color:var(--ink)}
+  .btn-ghost:hover{background:rgba(255,255,255,.1)}
+
+  /* hero */
+  .hero{position:relative;text-align:center;padding:96px 0 80px}
+  .hero::before{content:'';position:absolute;inset:-200px 0 auto 0;height:600px;z-index:-1;
+    background:radial-gradient(60% 60% at 50% 0%, rgba(124,92,255,.35), transparent 70%),radial-gradient(40% 50% at 75% 10%, rgba(34,211,238,.22), transparent 70%)}
+  .pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--brand2);background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.25);border-radius:999px;padding:6px 14px;margin-bottom:26px}
+  h1{font-size:clamp(40px,6vw,68px);line-height:1.04;font-weight:800;margin:0 0 22px;letter-spacing:-.03em}
+  h1 .grad{background:linear-gradient(120deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{font-size:20px;color:var(--muted);max-width:30em;margin:0 auto 36px;line-height:1.55}
+  .hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .hero-note{margin-top:20px;font-size:14px;color:var(--muted)}
+
+  /* logos */
+  .logos{display:flex;gap:40px;justify-content:center;align-items:center;flex-wrap:wrap;opacity:.6;padding:24px 0 70px;font-weight:700;font-size:18px;color:var(--muted)}
+
+  section{padding:80px 0}
+  .eyebrow{text-align:center;color:var(--brand);font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 12px}
+  h2{text-align:center;font-size:clamp(30px,4vw,44px);font-weight:800;letter-spacing:-.02em;margin:0 0 14px}
+  .lead{text-align:center;color:var(--muted);font-size:18px;max-width:34em;margin:0 auto 52px;line-height:1.55}
+
+  /* features */
+  .feat{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .fcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px;transition:transform .15s,border-color .15s}
+  .fcard:hover{transform:translateY(-4px);border-color:rgba(124,92,255,.4)}
+  .ficon{width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:18px;background:rgba(124,92,255,.14)}
+  .fcard h3{font-size:20px;font-weight:700;margin:0 0 9px}
+  .fcard p{color:var(--muted);font-size:15.5px;line-height:1.6;margin:0}
+
+  /* pricing */
+  .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+  .price{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;display:flex;flex-direction:column}
+  .price.feat-plan{border-color:var(--brand);box-shadow:0 16px 50px rgba(124,92,255,.25);position:relative}
+  .price .tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--brand),#9d7bff);color:#fff;font-size:12px;font-weight:700;padding:5px 14px;border-radius:999px}
+  .price .pname{font-size:15px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+  .price .amt{font-size:48px;font-weight:800;margin:14px 0 2px;letter-spacing:-.02em}
+  .price .amt span{font-size:17px;font-weight:500;color:var(--muted)}
+  .price ul{list-style:none;padding:0;margin:22px 0 26px;display:flex;flex-direction:column;gap:12px}
+  .price li{font-size:15px;color:var(--muted);display:flex;gap:10px;align-items:flex-start}
+  .price li::before{content:'✓';color:var(--accent);font-weight:800}
+  .price .btn{justify-content:center;margin-top:auto}
+
+  /* testimonial */
+  .quote{max-width:760px;margin:0 auto;text-align:center}
+  .quote blockquote{font-size:clamp(22px,3vw,30px);line-height:1.4;font-weight:600;letter-spacing:-.01em;margin:0 0 24px}
+  .quote .who{color:var(--muted);font-size:15px}
+  .quote .who b{color:var(--ink)}
+
+  /* final cta */
+  .cta-box{background:linear-gradient(135deg,rgba(124,92,255,.18),rgba(34,211,238,.12));border:1px solid rgba(124,92,255,.3);border-radius:26px;text-align:center;padding:64px 30px}
+  .cta-box h2{margin-bottom:10px}
+  .cta-box p{color:var(--muted);font-size:18px;margin:0 0 28px}
+
+  footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-size:14px}
+  .foot-in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px;align-items:center}
+  .foot-links{display:flex;gap:24px}
+  .foot-links a:hover{color:var(--ink)}
+
+  @media(max-width:880px){ .feat,.prices{grid-template-columns:1fr} .nav-links a:not(.btn){display:none} }
+</style>
+</head>
+<body>
+  <nav><div class="wrap nav-in">
+    <div class="logo"><span class="mk"></span>Nimbus</div>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#story">Customers</a>
+      <a class="btn btn-primary" id="nav-cta" href="#pricing">Start free</a>
+    </div>
+  </div></nav>
+
+  <header class="hero"><div class="wrap">
+    <span class="pill">● All systems operational</span>
+    <h1 id="hero-title">Status pages your customers<br><span class="grad">actually want to look at</span></h1>
+    <p id="hero-sub">Nimbus turns boring uptime dashboards into clean, branded status pages. Incidents, metrics, and subscriber updates in one place.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" id="hero-cta" href="#pricing">Start free</a>
+      <a class="btn btn-ghost" href="#features">See how it works</a>
+    </div>
+    <div class="hero-note">No credit card · 5-minute setup · Free for one page</div>
+  </div></header>
+
+  <div class="wrap"><div class="logos">
+    <span>Northwind</span><span>Loomly</span><span>Trailhead</span><span>Castiron</span><span>Vega</span>
+  </div></div>
+
+  <section id="features"><div class="wrap">
+    <p class="eyebrow">Why Nimbus</p>
+    <h2>Everything your status page needs</h2>
+    <p class="lead">Set it up once. Your customers always know what's going on, and you stop fielding "is it down?" emails.</p>
+    <div class="feat">
+      <div class="fcard"><div class="ficon">📡</div><h3>Live monitoring</h3><p>Ping your endpoints every 30 seconds and post incidents automatically when something breaks.</p></div>
+      <div class="fcard"><div class="ficon">✉️</div><h3>Subscriber updates</h3><p>Customers subscribe by email or Slack and get notified the moment status changes.</p></div>
+      <div class="fcard"><div class="ficon">🎨</div><h3>Fully branded</h3><p>Your logo, your colors, your domain. A status page that looks like part of your product.</p></div>
+    </div>
+  </div></section>
+
+  <section id="pricing" style="background:var(--panel)"><div class="wrap">
+    <p class="eyebrow">Pricing</p>
+    <h2>Simple, honest pricing</h2>
+    <p class="lead">Start free. Upgrade when you need more pages, history, or teammates.</p>
+    <div class="prices">
+      <div class="price">
+        <div class="pname">Hobby</div>
+        <div class="amt">$0<span>/mo</span></div>
+        <ul><li>1 status page</li><li>30-day history</li><li>Email subscribers</li></ul>
+        <a class="btn btn-ghost" href="#">Get started</a>
+      </div>
+      <div class="price feat-plan">
+        <span class="tag">Most popular</span>
+        <div class="pname">Pro</div>
+        <div class="amt" id="pro-price">$19<span>/mo</span></div>
+        <ul><li>10 status pages</li><li>1-year history</li><li>Slack + email</li><li>Custom domain</li></ul>
+        <a class="btn btn-primary" href="#">Start Pro</a>
+      </div>
+      <div class="price">
+        <div class="pname">Team</div>
+        <div class="amt">$49<span>/mo</span></div>
+        <ul><li>Unlimited pages</li><li>Unlimited history</li><li>5 teammates</li><li>SSO</li></ul>
+        <a class="btn btn-ghost" href="#">Start Team</a>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="story"><div class="wrap"><div class="quote">
+    <p class="eyebrow">Customers</p>
+    <blockquote id="quote">"We cut support tickets during outages by half. Our customers just check the Nimbus page now."</blockquote>
+    <div class="who"><b>Maya Okafor</b> · Head of Engineering, Loomly</div>
+  </div></div></section>
+
+  <section><div class="wrap"><div class="cta-box">
+    <h2>Your status page, live in 5 minutes</h2>
+    <p>Join 2,000+ teams keeping customers in the loop with Nimbus.</p>
+    <a class="btn btn-primary" id="final-cta" href="#pricing">Start free</a>
+  </div></div></section>
+
+  <footer><div class="wrap foot-in">
+    <div class="logo"><span class="mk"></span>Nimbus</div>
+    <div class="foot-links"><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#">Docs</a><a href="#">Privacy</a></div>
+    <div>© Nimbus, made for makers</div>
+  </div></footer>
+
+  <!-- Amendor widget — swap YOUR-PROJECT-KEY with the key from your Amendor project -->
+  <script src="https://amendor.site/widget.js" data-project="YOUR-PROJECT-KEY"></script>
+</body>
+</html>
